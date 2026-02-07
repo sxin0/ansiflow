@@ -1,0 +1,123 @@
+ANSIFlow Project Structure
+===========================
+
+ANSIFlow/
+├── 📄 Project Configuration
+│   ├── build.gradle.kts          - Main build configuration (Kotlin, IntelliJ Platform Plugin 2.1.0)
+│   ├── settings.gradle.kts       - Gradle settings
+│   ├── gradle.properties         - Gradle JVM options
+│   ├── gradlew                   - Gradle wrapper script (Unix)
+│   └── .gitignore                - Git ignore rules
+│
+├── 📦 Gradle Wrapper
+│   └── gradle/wrapper/
+│       └── gradle-wrapper.properties - Gradle wrapper config (8.5)
+│
+├── 📚 Documentation
+│   ├── README.md                 - Project overview
+│   ├── QUICKSTART.md             - Quick start guide
+│   ├── IMPLEMENTATION.md         - Implementation details
+│   ├── PROJECT_SUMMARY.md        - Complete summary
+│   └── TODO.md                   - Original plan (preserved)
+│
+├── 🎨 Demo
+│   └── demo.log                  - Demo file with ANSI codes
+│
+├── 💻 Source Code
+│   └── src/main/
+│       ├── kotlin/com/ansiflow/
+│       │   ├── parser/           - ANSI Parsing Engine
+│       │   │   ├── AnsiParser.kt       - State machine parser (~200 lines)
+│       │   │   ├── AnsiToken.kt        - Token data structure
+│       │   │   ├── ParserState.kt      - State enumeration
+│       │   │   └── ColorMapper.kt      - ANSI → Color mapping (~70 lines)
+│       │   │
+│       │   ├── annotator/        - IDE Integration
+│       │   │   └── AnsiAnnotator.kt    - Real-time syntax highlighter (~80 lines)
+│       │   │
+│       │   ├── settings/         - Persistent Settings
+│       │   │   └── AnsiSettings.kt     - Enable/disable, file size limits
+│       │   │
+│       │   ├── actions/          - User Actions
+│       │   │   └── ToggleAnsiAction.kt - Toggle highlighting action
+│       │   │
+│       │   └── util/             - Constants
+│       │       └── AnsiConstants.kt    - ANSI code definitions
+│       │
+│       └── resources/
+│           └── META-INF/
+│               └── plugin.xml    - Plugin descriptor
+│
+├── 🧪 Tests
+│   └── src/test/
+│       ├── kotlin/com/ansiflow/parser/
+│       │   ├── AnsiParserTest.kt       - Parser unit tests (13 tests)
+│       │   └── ColorMapperTest.kt      - Color mapper tests (6 tests)
+│       │
+│       └── resources/testData/
+│           ├── basic-colors.log        - Basic color test data
+│           ├── rgb-colors.log          - RGB color test data
+│           └── complex-styles.log      - Complex style test data
+│
+└── 🏗️ Build Output (generated)
+    └── build/
+        └── distributions/
+            └── ANSIFlow-1.0.0-SNAPSHOT.zip  - Installable plugin (created by buildPlugin)
+
+Features Implemented
+====================
+
+✅ P0 - Basic 16 Colors (Standard + Bright)
+✅ P1 - Text Styles (Bold, Italic, Underline, Strikethrough)
+✅ P2 - RGB True Color (24-bit)
+✅ Toggle Action (Ctrl+Shift+A)
+✅ Persistent Settings
+✅ Performance Limits (10MB max file size)
+✅ Error Handling (graceful degradation)
+✅ Unit Tests (19 test cases)
+
+File Statistics
+===============
+
+Kotlin source files:    8 files (~560 lines)
+Kotlin test files:      2 files (~150 lines)
+Build configuration:    3 files
+Plugin resources:       1 file (plugin.xml)
+Test data:              3 files
+Documentation:          5 files
+Demo:                   1 file
+Total:                  23 files
+
+Commands
+========
+
+Test in sandbox IDE:    ./gradlew runIde
+Run unit tests:         ./gradlew test
+Build plugin:           ./gradlew buildPlugin
+List all tasks:         ./gradlew tasks
+
+Compatibility
+=============
+
+JDK:                    17+
+Kotlin:                 2.0.0
+Gradle:                 8.5
+IntelliJ Platform:      2024.1+ (build 241-242.*)
+Supported IDEs:         All JetBrains IDEs (IntelliJ, PyCharm, WebStorm, etc.)
+
+Status
+======
+
+✅ MVP Complete
+✅ All features implemented
+✅ Tests written
+✅ Documentation complete
+🔄 Ready for testing
+📋 Pending: User validation, marketplace publication
+
+Next Step
+=========
+
+Run: ./gradlew runIde
+
+Then open demo.log in the sandbox IDE to see ANSI highlighting in action!

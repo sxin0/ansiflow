@@ -1,0 +1,31 @@
+<idea-plugin>
+    <id>com.ansiflow</id>
+    <name>ANSIFlow</name>
+    <vendor email="support@ansiflow.com">ANSIFlow</vendor>
+
+    <description><![CDATA[
+    Highlights ANSI escape sequences in log files.<br>
+    Supports colors, text styles (bold, italic, underline, strikethrough), and RGB true color.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Annotator registration -->
+    <extensions defaultExtensionNs="com.intellij">
+        <annotator language="TEXT"
+                   implementationClass="com.ansiflow.annotator.AnsiAnnotator"/>
+        <applicationService
+                serviceImplementation="com.ansiflow.settings.AnsiSettings"/>
+    </extensions>
+
+    <!-- Toggle action -->
+    <actions>
+        <action id="AnsiFlow.Toggle"
+                class="com.ansiflow.actions.ToggleAnsiAction"
+                text="Toggle ANSI Highlighting"
+                description="Enable or disable ANSI highlighting">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <keyboard-shortcut keymap="$default" first-keystroke="control shift A"/>
+        </action>
+    </actions>
+</idea-plugin>
