@@ -27,7 +27,7 @@ intellijPlatform {
         version = project.version.toString()
         ideaVersion {
             sinceBuild = "241"
-            untilBuild = "242.*"
+            untilBuild = "999.*"  // Support all future versions
         }
     }
 }
