@@ -14,10 +14,16 @@ class AnsiParser {
     private var isStrikethrough = false
 
     fun parse(text: String): List<AnsiToken> {
+        return parseWithEscapes(text).tokens
+    }
+
+    fun parseWithEscapes(text: String): AnsiParseResult {
         val tokens = mutableListOf<AnsiToken>()
+        val escapeRanges = mutableListOf<IntRange>()
         val textBuffer = StringBuilder()
         var textStartOffset = 0
         var offset = 0
+        var escapeStartOffset = -1
 
         for (char in text) {
             when (state) {
@@ -28,6 +34,7 @@ class AnsiParser {
                             tokens.add(createToken(textBuffer.toString(), textStartOffset, offset))
                             textBuffer.clear()
                         }
+                        escapeStartOffset = offset
                         state = ParserState.ESCAPE
                     } else {
                         if (textBuffer.isEmpty()) {
@@ -44,6 +51,7 @@ class AnsiParser {
                     } else {
                         // Invalid escape sequence, return to ground
                         state = ParserState.GROUND
+                        escapeStartOffset = -1
                         if (textBuffer.isEmpty()) {
                             textStartOffset = offset
                         }
@@ -57,9 +65,15 @@ class AnsiParser {
                         paramBuffer.append(char)
                     } else if (char == AnsiConstants.SGR_FINAL) {
                         applyParams(paramBuffer.toString())
+                        // Record escape sequence range
+                        if (escapeStartOffset >= 0) {
+                            escapeRanges.add(escapeStartOffset..offset)
+                            escapeStartOffset = -1
+                        }
                         state = ParserState.GROUND
                     } else {
                         // Invalid CSI sequence, return to ground
+                        escapeStartOffset = -1
                         state = ParserState.GROUND
                     }
                 }
@@ -69,9 +83,15 @@ class AnsiParser {
                         paramBuffer.append(char)
                     } else if (char == AnsiConstants.SGR_FINAL) {
                         applyParams(paramBuffer.toString())
+                        // Record escape sequence range
+                        if (escapeStartOffset >= 0) {
+                            escapeRanges.add(escapeStartOffset..offset)
+                            escapeStartOffset = -1
+                        }
                         state = ParserState.GROUND
                     } else {
                         // Invalid parameter, return to ground
+                        escapeStartOffset = -1
                         state = ParserState.GROUND
                     }
                 }
@@ -89,7 +109,7 @@ class AnsiParser {
             tokens.add(createToken(textBuffer.toString(), textStartOffset, offset))
         }
 
-        return tokens
+        return AnsiParseResult(tokens, escapeRanges)
     }
 
     private fun createToken(text: String, startOffset: Int, endOffset: Int): AnsiToken {
