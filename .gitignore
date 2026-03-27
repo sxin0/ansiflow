@@ -28,3 +28,7 @@ Thumbs.db
 
 # Plugin
 .kotlin/
+.gitnexus
+.claude
+CLAUDE.md
+AGENTS.md

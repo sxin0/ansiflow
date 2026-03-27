@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "com.ansiflow"
-version = "1.0.0-SNAPSHOT"
+version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -27,7 +27,7 @@ intellijPlatform {
         version = project.version.toString()
         ideaVersion {
             sinceBuild = "241"
-            untilBuild = "999.*"  // Support all future versions
+            untilBuild = provider { null }  // No upper bound, support all future versions
         }
     }
 }
